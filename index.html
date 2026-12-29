@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chez Gégé burgers</title>
+<meta name="claude:search" content="Site vitrine d'un snack de burgers de quartier, Chez Gégé. On y lit la carte, on compose son burger couche par couche, on choisit une sauce et on prépare un ticket de commande à retirer. Rose sauce, rouge tomate et jaune cheddar, avec une mascotte burger animée. Aussi : fast-food, burger restaurant landing page.">
+<meta name="description" content="Chez Gégé, le snack de burgers du quartier : steaks smashés minute, frites maison et sauces qui débordent. Compose ton burger et prépare ta commande.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFB4CA">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dégradés partagés par toutes les illustrations -->
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <linearGradient id="gBun" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#FFC465"/><stop offset="1" stop-color="#E88B2B"/></linearGradient>
+  <linearGradient id="gPat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8A4023"/><stop offset="1" stop-color="#57230F"/></linearGradient>
+  <linearGradient id="gChe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFD24A"/><stop offset="1" stop-color="#FFB20F"/></linearGradient>
+  <linearGradient id="gSal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6DB834"/><stop offset="1" stop-color="#A6DC57"/></linearGradient>
+  <linearGradient id="gTom" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5493B"/><stop offset="1" stop-color="#CF2118"/></linearGradient>
+  <linearGradient id="gPou" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F3A93C"/><stop offset="1" stop-color="#C96F16"/></linearGradient>
+  <linearGradient id="gFri" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFDD6B"/><stop offset="1" stop-color="#F6B62B"/></linearGradient>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF9DBB"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient>
+</defs></svg>
+
+<a class="skip" href="#carte">Aller à la carte</a>
+
+<header>
+  <a class="logo" href="#top" aria-label="Chez Gégé, haut de page">Chez Gégé</a>
+  <nav aria-label="Navigation principale">
+    <a href="#carte">La carte</a>
+    <a href="#compose">Compose</a>
+    <a href="#sauces">Sauces</a>
+    <a href="#venir">Venir</a>
+  </nav>
+  <button class="cart" id="cartBtn" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.200a1 1 0 0 1-1-.8L5 8Z" fill="currentColor"/><path d="M8.500 10V7a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="cl">Ma commande</span><b id="cartN">0</b>
+  </button>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <div class="stains" id="stains" aria-hidden="true"></div>
+  <svg class="blob" viewBox="0 0 800 800" aria-hidden="true"><path fill="#FFC42E" d="M401 52c92-8 118 62 196 88s148 44 160 134-62 118-58 200 34 152-46 208-152-6-236 22-140 78-226 26-54-138-94-210S8 414 40 322s122-78 176-140S304 60 401 52Z"/></svg>
+  <div class="wrap hero-in">
+    <div class="pitch">
+      <h1 id="title" aria-label="Ça dégouline, c’est normal.">Ça dégouline, c’est normal.</h1>
+      <p>Des burgers smashés minute, des frites coupées ici et beaucoup trop de sauce. Prends des serviettes.</p>
+      <div class="cta">
+        <a class="btn red" href="#carte">Voir la carte</a>
+        <a class="btn white" href="#compose">Composer le mien</a>
+      </div>
+      <p class="status" id="status"><i></i><span>Horaires en bas de page</span></p>
+    </div>
+    <div class="mascot">
+      <button id="gege" type="button" aria-label="Appuyer sur Gégé le burger pour le faire gicler"></button>
+      <div class="sticker" id="sticker"></div>
+    </div>
+  </div>
+  <button class="wipe" id="wipe" type="button" hidden>Passer un coup d’éponge</button>
+  <div class="counter" aria-hidden="true"></div>
+</section>
+
+<section class="boom" id="boom" aria-labelledby="boomT">
+  <div class="pin">
+    <div class="wrap boom-h">
+      <h2 id="boomT">On n’a rien à cacher</h2>
+      <p>Descends, on t’ouvre le Gégé couche par couche.</p>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+</section>
+
+<section class="menu" id="carte" aria-labelledby="carteT">
+  <svg class="drip" data-c="#D9251D"></svg>
+  <div class="wrap">
+    <div class="head">
+      <h2 id="carteT">La carte</h2>
+      <p>Six burgers, pas quarante. En menu, tu ajoutes frites et boisson pour 4 €.</p>
+    </div>
+    <div class="burgers" id="burgers"></div>
+    <h3 class="sub">À côté</h3>
+    <div class="sides" id="sides"></div>
+    <p class="small">Allergies, régime, doute existentiel : demande au comptoir avant de commander, on te dira tout ce qu’il y a dedans.</p>
+  </div>
+</section>
+
+<section class="build" id="compose" aria-labelledby="buildT">
+  <svg class="drip" data-c="#FFFFFF"></svg>
+  <div class="wrap build-in">
+    <div class="tower" id="tower">
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="stack" id="stack"></div>
+      <div class="plate" aria-hidden="true"></div>
+    </div>
+    <div class="panel">
+      <h2 id="buildT">Monte le tien</h2>
+      <p>Empile ce que tu veux, dans l’ordre que tu veux. Touche une couche pour la retirer.</p>
+      <div class="ings" id="ings"></div>
+      <div class="tools">
+        <button class="btn ghost" id="undo" type="button">Retirer la dernière</button>
+        <button class="btn ghost" id="rand" type="button">Au pif</button>
+      </div>
+      <button class="btn red big" id="addMine" type="button"><span>Ajouter à ma commande</span><b id="minePrice"></b></button>
+    </div>
+  </div>
+</section>
+
+<section class="sauces" id="sauces" aria-labelledby="sauceT">
+  <div class="flood" id="flood" aria-hidden="true"></div>
+  <svg class="drip" data-c="#FFC42E"></svg>
+  <div class="wrap">
+    <h2 id="sauceT">Choisis ta sauce</h2>
+    <div class="bottles" id="bottles" role="radiogroup" aria-labelledby="sauceT"></div>
+    <div class="sinfo" aria-live="polite">
+      <h3 id="sName"></h3>
+      <p id="sDesc"></p>
+      <p class="heat" id="sHeat"></p>
+    </div>
+  </div>
+</section>
+
+<section class="come" id="venir" aria-labelledby="comeT">
+  <svg class="drip" data-c="var(--sauce)"></svg>
+  <div class="wrap come-in">
+    <div>
+      <h2 id="comeT">Passe nous voir</h2>
+      <p class="addr">12 rue des Tilleuls,<br>juste en face de l’arrêt de bus</p>
+      <p>On mange au comptoir, en terrasse ou sur le capot de la voiture. Pour commander, un coup de fil suffit.</p>
+      <a class="btn red" href="tel:+33199001234">Appeler le 01 99 00 12 34</a>
+    </div>
+    <div class="week">
+      <h3>La semaine de Gégé</h3>
+      <ul id="week"></ul>
+    </div>
+  </div>
+  <svg class="shop" id="shop" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="La devanture du snack Chez Gégé"></svg>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="bigname">Chez Gégé</p>
+    <nav aria-label="Pied de page">
+      <a href="#carte">La carte</a><a href="#compose">Compose ton burger</a><a href="#sauces">Les sauces</a><a href="#venir">Horaires et adresse</a>
+    </nav>
+    <p class="small">Maquette : le nom, les prix, l’adresse, le téléphone et les horaires sont des exemples à remplacer par les tiens.</p>
+  </div>
+</footer>
+
+<dialog id="drawer" aria-labelledby="drawT">
+  <div class="dr">
+    <div class="dr-h"><h2 id="drawT">Ma commande</h2><button class="x" id="close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+    <div id="lines" class="lines"></div>
+    <form id="order">
+      <label for="who">Ton prénom</label>
+      <input id="who" name="who" autocomplete="given-name" maxlength="24" placeholder="Pour crier au comptoir">
+      <label for="slot">Retrait</label>
+      <select id="slot" name="slot"></select>
+      <p class="tot"><span>Total</span><b id="total"></b></p>
+      <button class="btn red big" type="submit">Préparer mon ticket</button>
+    </form>
+    <div id="ticket" hidden></div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
